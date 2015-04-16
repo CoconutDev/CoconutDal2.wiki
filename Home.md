@@ -4,7 +4,7 @@
 
 2. Configure database in web/app.config:
 
-Here is a simple configuration where you have one database for development and one for your live application. Coconut Dal can also support using multiple databases, see configuration options. Or, if you prefer to manage your own connection strings, simply create your Coconut Dal with the constructor that accepts a connection string (also covered in configuration options.)
+Here is a simple configuration where you have one database for development and one for your live application. Coconut Dal can also support using multiple databases, see [configuration options](../Configuration-options/). Or, if you prefer to manage your own connection strings, simply create your Coconut Dal with the constructor that accepts a connection string (also covered in [configuration options](../Configuration-options/).)
 ```
 <configSections>    
     <section name="CoconutDalConfigurationSection"
