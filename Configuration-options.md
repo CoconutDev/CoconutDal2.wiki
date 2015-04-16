@@ -5,7 +5,7 @@ If you manage your own connection strings and do not want to use the CoconutDalC
 new SqlServerCoconutDal(ConfigurationBehaviour.DoNotUseAppConfig, "Your Connection String");
 ```
 
-## Complex Configuration
+## Advanced configuration
 Coconut Dal supports as many databases as your application needs. You can group connections into Test, Live or other environments by using a suffix, then telling Cocount Dal which suffix to use for the current application.
 ```
 <CoconutDalConfigurationSection>
