@@ -1,4 +1,3 @@
-#Configuration options
 ## No configuration
 
 If you manage your own connection strings and do not want to use the CoconutDalConfigurationSection, you can use this constructor:
