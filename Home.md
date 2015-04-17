@@ -1,8 +1,8 @@
 # Quickstart
 
-1. Add a reference to CoconutDal.dll
+- Add a reference to CoconutDal.dll
 
-2. Configure database in web/app.config:
+- Configure database in web/app.config:
 
 Here is a simple configuration where you have one database for development and one for your live application. Coconut Dal can also support using multiple databases, see [configuration options](Configuration-options/). Or, if you prefer to manage your own connection strings, simply create your Coconut Dal with the constructor that accepts a connection string (also covered in [configuration options](Configuration-options/).)
 ```XML
@@ -21,7 +21,7 @@ Here is a simple configuration where you have one database for development and o
     </Database>
 </CoconutDalConfigurationSection>
 ```
-3. Use the Dal:
+- Use the Dal:
 ```C#
 ICoconutDal dal = new SqlServerCoconutDal();
 object result = dal.GetSingleValue("MyStoredProcedure");
