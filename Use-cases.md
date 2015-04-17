@@ -77,7 +77,7 @@ Dictionary <string, object> result = dal.GetDataRow("SELECT top 1 Id, FirstName,
 dal.IsTextQuery = true;
 DataTable result = dal.GetDataTable("SELECT Id, FirstName, LastName FROM Person");
  ```
-- Id	FirstName	LastName
+-** Id	FirstName	LastName**
 - 1	Sherlock	Holmes
 - 2	Dr	Watson
 - 3	Mycroft	Holmes
