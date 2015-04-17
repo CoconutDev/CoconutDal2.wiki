@@ -28,6 +28,6 @@ object result = dal.GetSingleValue("MyStoredProcedure");
 ````
 Coconut Dal has a full suite of data access methods for Sql Server. You can execute non-queries or retrieve a value, a row, a column or a table.
 
-Examples of how to use Coconut Dal can be found on the Use Cases page
+Examples of how to use Coconut Dal can be found on the [Use Cases](../Use-cases/) page
 
-If you need more, you can also extend the SqlServer implementation or create your own implementation of the ICoconutDal interface. See Advanced Use for more information.
+If you need more, you can also extend the SqlServer implementation or create your own implementation of the ICoconutDal interface. See [Advanced Use](../Advanced-use/) for more information.
