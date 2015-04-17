@@ -5,7 +5,7 @@
 2. Configure database in web/app.config:
 
 Here is a simple configuration where you have one database for development and one for your live application. Coconut Dal can also support using multiple databases, see [configuration options](Configuration-options/). Or, if you prefer to manage your own connection strings, simply create your Coconut Dal with the constructor that accepts a connection string (also covered in [configuration options](Configuration-options/).)
-```
+```XML
 <configSections>    
     <section name="CoconutDalConfigurationSection"
         type="CoconutDal.Configuration.CoconutDalConfigurationSection, CoconutDal"/>  
@@ -22,10 +22,10 @@ Here is a simple configuration where you have one database for development and o
 </CoconutDalConfigurationSection>
 ```
 3. Use the Dal:
-````
+```C#
 ICoconutDal dal = new SqlServerCoconutDal();
 object result = dal.GetSingleValue("MyStoredProcedure");
-````
+```
 Coconut Dal has a full suite of data access methods for Sql Server. You can execute non-queries or retrieve a value, a row, a column or a table.
 
 Examples of how to use Coconut Dal can be found on the [Use Cases](Use-cases/) page
