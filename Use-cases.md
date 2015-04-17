@@ -4,11 +4,13 @@ Tests for these use cases can be found in the unit tests project in the source c
 
 Given this table:
 
-- **Id	FirstName	LastName**
-- 1	Sherlock	Holmes
-- 2	Dr	Watson
-- 3	Mycroft	Holmes
-- 4	James	Moriarty
+<table>
+<tr><td>Id</td><td>FirstName</td><td>LastName</td><tr>
+<tr><td>1</td><td>Sherlock</td><td>Holmes</td><tr>
+<tr><td>2</td><td>Dr</td><td>Watson</td><tr>
+<tr><td>3</td><td>Mycroft</td><td>Holmes</td><tr>
+<tr><td>4</td><td>James</td><td>Moriarty</td><tr>
+</table>
 
 Here are examples of how each method of the Dal can be used. See section 3 for details on exception handling. For the sake of brevity, most examples do not handle exceptions unless it's relevant to the point being demonstrated.
 
@@ -23,28 +25,37 @@ SqlDalParameter[] para = new[] {
 };
 bool result = dal.ExecuteNonQuery("Update Person SET FirstName = @NewFirstName WHERE LastName = @LastName", para);
 ```
-true
+<table>
+<tr><td>true</td><tr>
+</table>
+
 
 ###GetSingleValue
 ```C#
 dal.IsTextQuery = true;
 object r = dal.GetSingleValue("SELECT LastName FROM Person WHERE Id = 1");
 ```
-Holmes
+<table>
+<tr><td>Holmes</td><tr>
+</table>
 
 ###GetSingleValue<string>
 ```C#
 dal.IsTextQuery = true;
 string r = dal.GetSingleValue<string>("SELECT LastName FROM Person WHERE Id = 1");
 ```
-Holmes
+<table>
+<tr><td>Holmes</td><tr>
+</table>
 
 ###GetSingleValue<DateTime>
 ```C#
 dal.IsTextQuery = true;
 DateTime r = dal.GetSingleValue<DateTime>("SELECT getdate()");
 ```
-[Current DateTime]
+<table>
+<tr><td>[Current DateTime]</td><tr>
+</table>
 
 ###GetDataColumn (simple)
 ```C#
@@ -52,15 +63,19 @@ dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { new SqlDalParameter("@LastName", "Holmes") };
 Dictionary<int, object> result = dal.GetDataColumn("SELECT FirstName FROM Person WHERE LastName = @LastName", para);
 ```
-- 1	Sherlock
-- 2	Mycroft
+<table>
+<tr><td>1</td><td>Sherlock</td><tr>
+<tr><td>2</td><td>Mycroft</td><tr>
+</table>
 
 ###GetDataColumn (for a set of identity values)
 ```C#
 Dictionary<int, object> result = dal.GetDataColumn("SELECT Id, FirstName FROM Person",  "Id", new[] { 1, 3 });
 ```
-- 1	Sherlock
-- 3	Mycroft
+<table>
+<tr><td>1</td><td>Sherlock</td><tr>
+<tr><td>3</td><td>Mycroft</td><tr>
+</table>
 
 ###GetDataRow
 ```C#
@@ -68,20 +83,24 @@ dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { new SqlDalParameter("@LastName", "Holmes") };
 Dictionary <string, object> result = dal.GetDataRow("SELECT top 1 Id, FirstName, LastName FROM Person WHERE LastName = @LastName", para);
 ```
-- Id :	1
-- FirstName  :	Sherlock
-- LastName  :	Holmes
+<table>
+<tr><td>Id</td><td>1</td><tr>
+<tr><td>FirstName  </td><td>Sherlock</td><tr>
+<tr><td>LastName  </td><td>Holmes</td><tr>
+</table>
 
 ###GetDataTable
 ```C#
 dal.IsTextQuery = true;
 DataTable result = dal.GetDataTable("SELECT Id, FirstName, LastName FROM Person");
  ```
--** Id	FirstName	LastName**
-- 1	Sherlock	Holmes
-- 2	Dr	Watson
-- 3	Mycroft	Holmes
-- 4	James	Moriarty
+<table>
+<tr><td>Id</td><td>FirstName</td><td>LastName</td><tr>
+<tr><td>1</td><td>Sherlock</td><td>Holmes</td><tr>
+<tr><td>2</td><td>Dr</td><td>Watson</td><tr>
+<tr><td>3</td><td>Mycroft</td><td>Holmes</td><tr>
+<tr><td>4</td><td>James</td><td>Moriarty</td><tr>
+</table>
 
 ##2. Using Transaction Scope
 
@@ -103,7 +122,9 @@ catch { }
 dal.IsTextQuery = true;
 object r = dal.GetSingleValue("SELECT LastName FROM Person WHERE Id = 1");
 ```
-Holmes
+<table>
+<tr><td>Holmes</td><tr>
+</table>
 
 ###Commit
 ```C#
@@ -121,8 +142,9 @@ using (TransactionScope transaction = new TransactionScope())
 }
 object r = dal.GetSingleValue("SELECT LastName FROM Person WHERE id = 999");
 ```
-Adler
-
+<table>
+<tr><td>Adler</td><tr>
+</table>
 ###Using Multiple Coconut Dals in one Transaction (Rollback)
 ```C#
 dal.IsAlwaysTextQuery = true;
@@ -142,8 +164,11 @@ catch { }
 var result = dal.GetDataColumn("SELECT Id, LastName FROM Person",  "Id", new[] { 1, 4 });
  ```
 
-1	Holmes
-4	Moriarty
+<table>
+<tr><td>1</td><td>Holmes</td><tr>
+<tr><td>4</td><td>Moriarty</td><tr>
+</table>
+
 
 ##3. Exception Handling
 
