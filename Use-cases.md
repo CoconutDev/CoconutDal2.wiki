@@ -68,20 +68,20 @@ dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { new SqlDalParameter("@LastName", "Holmes") };
 Dictionary <string, object> result = dal.GetDataRow("SELECT top 1 Id, FirstName, LastName FROM Person WHERE LastName = @LastName", para);
 ```
--Id	1
--FirstName	Sherlock
--LastName	Holmes
+- Id	1
+- FirstName	Sherlock
+- LastName	Holmes
 
 ###GetDataTable
 ```
 dal.IsTextQuery = true;
 DataTable result = dal.GetDataTable("SELECT Id, FirstName, LastName FROM Person");
  ```
--Id	FirstName	LastName
--1	Sherlock	Holmes
--2	Dr	Watson
--3	Mycroft	Holmes
--4	James	Moriarty
+- Id	FirstName	LastName
+- 1	Sherlock	Holmes
+- 2	Dr	Watson
+- 3	Mycroft	Holmes
+- 4	James	Moriarty
 
 ##2. Using Transaction Scope
 
