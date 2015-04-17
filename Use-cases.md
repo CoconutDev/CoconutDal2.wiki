@@ -68,9 +68,9 @@ dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { new SqlDalParameter("@LastName", "Holmes") };
 Dictionary <string, object> result = dal.GetDataRow("SELECT top 1 Id, FirstName, LastName FROM Person WHERE LastName = @LastName", para);
 ```
-- Id	1
-- FirstName	Sherlock
-- LastName	Holmes
+- Id :	1
+- FirstName  :	Sherlock
+- LastName  :	Holmes
 
 ###GetDataTable
 ```
