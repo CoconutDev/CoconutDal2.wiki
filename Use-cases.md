@@ -15,7 +15,7 @@ Here are examples of how each method of the Dal can be used. See section 3 for d
 ## 1. Simple Data Operations
 
 ###ExecuteNonQuery
-```
+```C#
 dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { 
     new SqlDalParameter("@LastName", "Watson"), 
@@ -26,28 +26,28 @@ bool result = dal.ExecuteNonQuery("Update Person SET FirstName = @NewFirstName W
 true
 
 ###GetSingleValue
-```
+```C#
 dal.IsTextQuery = true;
 object r = dal.GetSingleValue("SELECT LastName FROM Person WHERE Id = 1");
 ```
 Holmes
 
 ###GetSingleValue<string>
-```
+```C#
 dal.IsTextQuery = true;
 string r = dal.GetSingleValue<string>("SELECT LastName FROM Person WHERE Id = 1");
 ```
 Holmes
 
 ###GetSingleValue<DateTime>
-```
+```C#
 dal.IsTextQuery = true;
 DateTime r = dal.GetSingleValue<DateTime>("SELECT getdate()");
 ```
 [Current DateTime]
 
 ###GetDataColumn (simple)
-```
+```C#
 dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { new SqlDalParameter("@LastName", "Holmes") };
 Dictionary<int, object> result = dal.GetDataColumn("SELECT FirstName FROM Person WHERE LastName = @LastName", para);
@@ -56,14 +56,14 @@ Dictionary<int, object> result = dal.GetDataColumn("SELECT FirstName FROM Person
 - 2	Mycroft
 
 ###GetDataColumn (for a set of identity values)
-```
+```C#
 Dictionary<int, object> result = dal.GetDataColumn("SELECT Id, FirstName FROM Person",  "Id", new[] { 1, 3 });
 ```
 - 1	Sherlock
 - 3	Mycroft
 
 ###GetDataRow
-```
+```C#
 dal.IsTextQuery = true;
 SqlDalParameter[] para = new[] { new SqlDalParameter("@LastName", "Holmes") };
 Dictionary <string, object> result = dal.GetDataRow("SELECT top 1 Id, FirstName, LastName FROM Person WHERE LastName = @LastName", para);
@@ -73,7 +73,7 @@ Dictionary <string, object> result = dal.GetDataRow("SELECT top 1 Id, FirstName,
 - LastName  :	Holmes
 
 ###GetDataTable
-```
+```C#
 dal.IsTextQuery = true;
 DataTable result = dal.GetDataTable("SELECT Id, FirstName, LastName FROM Person");
  ```
@@ -88,7 +88,7 @@ DataTable result = dal.GetDataTable("SELECT Id, FirstName, LastName FROM Person"
 These examples use the Implict Transaction Model. Transactions are completed by calling the Complete method. Otherwise, rollback occurs when TransactionScope is disposed.
 
 ###RollBack
-```
+```C#
 try
 {
     using (TransactionScope transaction = new TransactionScope())
@@ -106,7 +106,7 @@ object r = dal.GetSingleValue("SELECT LastName FROM Person WHERE Id = 1");
 Holmes
 
 ###Commit
-```
+```C#
 dal.IsAlwaysTextQuery = true;
 using (TransactionScope transaction = new TransactionScope())
 {
@@ -124,7 +124,7 @@ object r = dal.GetSingleValue("SELECT LastName FROM Person WHERE id = 999");
 Adler
 
 ###Using Multiple Coconut Dals in one Transaction (Rollback)
-```
+```C#
 dal.IsAlwaysTextQuery = true;
 try
 {
@@ -148,9 +148,7 @@ var result = dal.GetDataColumn("SELECT Id, LastName FROM Person",  "Id", new[] {
 ##3. Exception Handling
 
 By default, the dal will throw exceptions so they can be dealt with in user code.
-
- ```
-
+```C#
     int result;
     dal.IsTextQuery = true;
     try
@@ -166,8 +164,7 @@ By default, the dal will throw exceptions so they can be dealt with in user code
 
 To simplify user code, the dal can be configured to catch data exceptions (DbException, SqlException and SqlCeException.) Caught exceptions will be stored in the LastError property of the dal.
 
- ```
-
+```C#
     dal.IsTextQuery = true;
     dal.CatchDbExceptions = true;
     string badQuery = "SELECT nonsense FROM rubbish";
