@@ -3,7 +3,7 @@
 You can implement the ICoconutDal interface and make your own Coconut Dal's for other database providers. Or you can extend an existing Dal if you need to cache data, for example:
 
  
-```
+```C#
 public class MemcacheCoconutDal : SqlServerCoconutDal
 {
     public override object GetSingleValue(string command, params[] parameters)
