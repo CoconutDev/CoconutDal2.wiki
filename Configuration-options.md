@@ -1,13 +1,13 @@
 ## No configuration
 
 If you manage your own connection strings and do not want to use the CoconutDalConfigurationSection, you can use this constructor:
-```
+```C#
 new SqlServerCoconutDal(ConfigurationBehaviour.DoNotUseAppConfig, "Your Connection String");
 ```
 
 ## Advanced configuration
 Coconut Dal supports as many databases as your application needs. You can group connections into Test, Live or other environments by using a suffix, then telling Cocount Dal which suffix to use for the current application.
-```
+```XML
 <CoconutDalConfigurationSection>
 <Database UseSuffix="_Live">
 <Connections>
@@ -26,6 +26,6 @@ Initial Catalog=CoconutFlakes;Integrated Security=True;"/>
 </CoconutDalConfigurationSection>
 ```
 Then, retrieve the database you need by passing the name to the Dal Constructor:
-```
+```C#
 ICoconutDal dal = new SqlServerCoconutDal("Membership");
 ```
